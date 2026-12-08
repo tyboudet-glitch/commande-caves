@@ -422,13 +422,6 @@
       <div id="raclettes-container"></div>
     </div>
 
-    <!-- Fromages à raclette seuls (plateaux) -->
-    <div class="card">
-      <h2>🧀 Fromages à raclette seuls (plateaux 400 g pour 2 pers.)</h2>
-      <p class="hint">Ajoutez un ou plusieurs plateaux selon vos besoins.</p>
-      <div id="plateaux-raclette-container"></div>
-    </div>
-
     <!-- Fondues -->
     <div class="card">
       <h2>🫕 Fondues</h2>
@@ -481,13 +474,6 @@
     { id: "rac_extra_nature", name: "Raclette L'Extra Nature", price: 7.00, desc: "Plus de 200 g de raclette nature fermière au lait cru, 1 tr. jambon blanc, 1 tr. jambon cru, 3 tr. pancetta, 3 tr. viande des Grisons, 5 tr. saucisson extra-maigre, 3 tr. filet mignon fumé, 3 tr. filet de porc aux épices, 300 g de pommes de terre" },
     { id: "rac_biquette", name: "Raclette Biquette", price: 8.75, desc: "Plus de 200 g de raclette (nature, fumée, chèvre ou brebis), 1 tr. jambon blanc, 1 tr. jambon cru, 3 tr. lard fumé, 3 tr. coppa, 4 à 5 tr. rosette, 3 tr. filet mignon fumé, 300 g de pommes de terre" },
     { id: "rac_extra_caves", name: "Raclette L'Extra des Caves", price: 10.00, desc: "Plus de 200 g de raclette (nature, Brezain, truffes, chèvre ou ail des ours), 1 tr. jambon blanc, 1 tr. jambon cru, 3 tr. pancetta, 3 tr. viande des Grisons, 5 tr. saucisson extra-maigre, 3 tr. filet mignon fumé, 3 tr. filet de porc aux épices, 300 g de pommes de terre" }
-  ];
-
-  const PLATEAUX_RACLETTE = [
-    { id: "plat_nature", name: "Plateau nature", price: 8.00, desc: "400 g pour 2 personnes : raclette nature de montagne au lait cru, tranchée" },
-    { id: "plat_mixte", name: "Plateau mixte", price: 8.50, desc: "400 g pour 2 personnes : nature, fumée, poivre, Morbier" },
-    { id: "plat_biquette", name: "Plateau biquette", price: 10.00, desc: "400 g pour 2 personnes : nature, fumée, chèvre, brebis" },
-    { id: "plat_extra_caves", name: "Plateau L'Extra des Caves", price: 15.00, desc: "400 g pour 2 personnes : nature, Brezain, chèvre, ail des ours, truffes" }
   ];
 
   const FONDUES = [
@@ -607,9 +593,6 @@
   function renderCatalog() {
     const racContainer = document.getElementById("raclettes-container");
     RACLETTES.forEach(item => racContainer.appendChild(createFormulaBlock(item, "/ pers.", 2, 2)));
-
-    const platRacContainer = document.getElementById("plateaux-raclette-container");
-    PLATEAUX_RACLETTE.forEach(item => platRacContainer.appendChild(createFormulaBlock(item, "/ plateau (2 pers.)", 1, 1)));
 
     const fonContainer = document.getElementById("fondues-container");
     FONDUES.forEach(item => fonContainer.appendChild(createFormulaBlock(item, "/ pers.", 2, 2)));
@@ -789,8 +772,7 @@
         subject: `Commande Caves de Gilly - ${pseudo} (${totalFormatted})`,
         from_name: "Formulaire Caves de Gilly",
         Pseudo: pseudo,
-        Commande: lines.join("
-"),
+        Commande: lines.join("\n"),
         Total: totalFormatted
       };
       if (remarques) {
