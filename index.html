@@ -27,7 +27,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 110px;
+      padding-bottom: 115px;
     }
 
     header {
@@ -126,7 +126,7 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .formula-title {
@@ -415,17 +415,24 @@
       </div>
     </div>
 
-    <!-- Raclettes -->
+    <!-- Formules Raclette -->
     <div class="card">
       <h2>🥔 Formules Raclette</h2>
-      <p class="hint">Minimum 2 personnes par format. Ajoutez plusieurs formats si vous prenez plusieurs lots différents (ex. 1 × 4 pers. + 1 × 2 pers.).</p>
+      <p class="hint">Minimum 2 personnes par format. Cliquez sur « + Ajouter un format » pour choisir le nombre de lots et le nombre de personnes.</p>
       <div id="raclettes-container"></div>
+    </div>
+
+    <!-- Fromages à raclette seuls (plateaux) -->
+    <div class="card">
+      <h2>🧀 Fromages à raclette seuls (plateaux 400 g pour 2 pers.)</h2>
+      <p class="hint">Ajoutez un ou plusieurs plateaux selon vos besoins.</p>
+      <div id="plateaux-raclette-container"></div>
     </div>
 
     <!-- Fondues -->
     <div class="card">
-      <h2>🫕 Formules Fondue</h2>
-      <p class="hint">Minimum 2 personnes par format.</p>
+      <h2>🫕 Fondues</h2>
+      <p class="hint">Sans pain — Minimum 2 personnes par format. Cliquez sur « + Ajouter un format » pour choisir le nombre de lots et le nombre de personnes.</p>
       <div id="fondues-container"></div>
     </div>
 
@@ -469,14 +476,31 @@
   const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxWqOTV3Jsxv4Oi_YbBwEk390hJBf2YXbB92vWoANzd9qN-uvOgvrAtn9eg7wcEsRDu/exec";
 
   const RACLETTES = [
-    { id: "rac_trad", name: "Raclette Traditionnelle", price: 6.50, desc: "Assortiment classique (nature, fumée...)" },
-    { id: "rac_sav", name: "Raclette Savoyarde", price: 7.50, desc: "Sélection de raclettes de Savoie affinées" },
-    { id: "rac_charc", name: "Raclette avec Charcuterie", price: 11.50, desc: "Fromages à raclette + assortiment de charcuterie" }
+    { id: "rac_nature", name: "Raclette Nature", price: 6.00, desc: "Plus de 200 g de raclette nature au lait thermisé, 1 tr. jambon blanc, 1 tr. jambon cru, 3 tr. lard fumé, 3 tr. coppa, 4 à 5 tr. rosette, 3 tr. filet mignon fumé, 300 g de pommes de terre" },
+    { id: "rac_mixte", name: "Raclette Mixte", price: 7.00, desc: "200 g de raclette (nature, fumée, poivre ou Morbier), 1 tr. jambon blanc, 1 tr. jambon cru, 3 tr. lard fumé, 3 tr. coppa, 4 à 5 tr. rosette, 3 tr. filet mignon fumé, 300 g de pommes de terre" },
+    { id: "rac_extra_nature", name: "Raclette L'Extra Nature", price: 7.00, desc: "Plus de 200 g de raclette nature fermière au lait cru, 1 tr. jambon blanc, 1 tr. jambon cru, 3 tr. pancetta, 3 tr. viande des Grisons, 5 tr. saucisson extra-maigre, 3 tr. filet mignon fumé, 3 tr. filet de porc aux épices, 300 g de pommes de terre" },
+    { id: "rac_biquette", name: "Raclette Biquette", price: 8.75, desc: "Plus de 200 g de raclette (nature, fumée, chèvre ou brebis), 1 tr. jambon blanc, 1 tr. jambon cru, 3 tr. lard fumé, 3 tr. coppa, 4 à 5 tr. rosette, 3 tr. filet mignon fumé, 300 g de pommes de terre" },
+    { id: "rac_extra_caves", name: "Raclette L'Extra des Caves", price: 10.00, desc: "Plus de 200 g de raclette (nature, Brezain, truffes, chèvre ou ail des ours), 1 tr. jambon blanc, 1 tr. jambon cru, 3 tr. pancetta, 3 tr. viande des Grisons, 5 tr. saucisson extra-maigre, 3 tr. filet mignon fumé, 3 tr. filet de porc aux épices, 300 g de pommes de terre" }
+  ];
+
+  const PLATEAUX_RACLETTE = [
+    { id: "plat_nature", name: "Plateau nature", price: 8.00, desc: "400 g pour 2 personnes : raclette nature de montagne au lait cru, tranchée" },
+    { id: "plat_mixte", name: "Plateau mixte", price: 8.50, desc: "400 g pour 2 personnes : nature, fumée, poivre, Morbier" },
+    { id: "plat_biquette", name: "Plateau biquette", price: 10.00, desc: "400 g pour 2 personnes : nature, fumée, chèvre, brebis" },
+    { id: "plat_extra_caves", name: "Plateau L'Extra des Caves", price: 15.00, desc: "400 g pour 2 personnes : nature, Brezain, chèvre, ail des ours, truffes" }
   ];
 
   const FONDUES = [
-    { id: "fon_sav", name: "Fondue Savoyarde", price: 7.00, desc: "Mélange râpé prêt à fondre (Comté, Beaufort, Emmental de Savoie)" },
-    { id: "fon_cepes", name: "Fondue aux Cèpes", price: 8.50, desc: "Mélange savoyard parfumé aux cèpes" }
+    { id: "fon_savoyarde", name: "Fondue Savoyarde", price: 4.50, desc: "Sans pain — Prix par personne" },
+    { id: "fon_suisse", name: "Fondue Suisse", price: 8.00, desc: "Sans pain — Prix par personne" },
+    { id: "fon_royale", name: "Fondue Royale", price: 9.00, desc: "Sans pain — Prix par personne" },
+    { id: "fon_jurassienne", name: "Fondue Jurassienne", price: 16.00, desc: "Sans pain — Prix par personne" },
+    { id: "fon_cepes", name: "Fondue Aux cèpes", price: 18.00, desc: "Sans pain — Prix par personne" },
+    { id: "fon_chevre", name: "Fondue Chèvre", price: 18.00, desc: "Sans pain — Prix par personne" },
+    { id: "fon_ail_ours", name: "Fondue Ail des ours", price: 18.00, desc: "Sans pain — Prix par personne" },
+    { id: "fon_bleu", name: "Fondue Au bleu", price: 18.00, desc: "Sans pain — Prix par personne" },
+    { id: "fon_morilles", name: "Fondue Aux morilles", price: 25.00, desc: "Sans pain — Prix par personne" },
+    { id: "fon_truffe", name: "Fondue À la truffe", price: 39.00, desc: "Sans pain — Prix par personne" }
   ];
 
   const WEIGHTS = [
@@ -511,17 +535,19 @@
     return grams >= 1000 && grams % 1000 === 0 ? `${grams / 1000} kg` : `${grams} g`;
   }
 
-  function createFormulaBlock(item) {
+  function createFormulaBlock(item, unitLabel = "/ pers.", minPers = 2, defaultPers = 2) {
     const block = document.createElement("div");
     block.className = "formula-block";
     block.dataset.id = item.id;
     block.dataset.name = item.name;
     block.dataset.price = item.price;
+    block.dataset.minPers = minPers;
+    block.dataset.defaultPers = defaultPers;
 
     block.innerHTML = `
       <div class="formula-header">
         <span class="formula-title">${item.name}</span>
-        <span class="formula-price">${formatEuro(item.price)} / pers.</span>
+        <span class="formula-price">${formatEuro(item.price)} ${unitLabel}</span>
       </div>
       <div class="formula-desc">${item.desc}</div>
       <div class="formats-list"></div>
@@ -532,22 +558,22 @@
     const addBtn = block.querySelector(".btn-small");
 
     addBtn.addEventListener("click", () => {
-      addFormatRow(list, item.price);
+      addFormatRow(list, item.price, minPers, defaultPers);
       recalcTotal();
     });
 
     return block;
   }
 
-  function addFormatRow(container, unitPrice) {
+  function addFormatRow(container, unitPrice, minPers = 2, defaultPers = 2) {
     const row = document.createElement("div");
     row.className = "format-row";
     row.innerHTML = `
       <input type="number" class="fmt-qty" min="1" value="1" aria-label="Nombre de lots" />
       <span>×</span>
-      <input type="number" class="fmt-pers" min="2" value="2" aria-label="Nombre de personnes" />
+      <input type="number" class="fmt-pers" min="${minPers}" value="${defaultPers}" aria-label="Nombre de personnes" />
       <span>pers.</span>
-      <span class="format-subtotal">${formatEuro(unitPrice * 2)}</span>
+      <span class="format-subtotal">${formatEuro(unitPrice * defaultPers)}</span>
       <button type="button" class="btn-remove" title="Supprimer">✕</button>
     `;
 
@@ -558,14 +584,14 @@
 
     const updateRow = () => {
       const q = Math.max(1, parseInt(qtyInput.value, 10) || 1);
-      const p = Math.max(2, parseInt(persInput.value, 10) || 2);
+      const p = Math.max(minPers, parseInt(persInput.value, 10) || minPers);
       subSpan.textContent = formatEuro(q * p * unitPrice);
       recalcTotal();
     };
 
     qtyInput.addEventListener("input", updateRow);
     persInput.addEventListener("change", () => {
-      if ((parseInt(persInput.value, 10) || 0) < 2) persInput.value = 2;
+      if ((parseInt(persInput.value, 10) || 0) < minPers) persInput.value = minPers;
       updateRow();
     });
     persInput.addEventListener("input", updateRow);
@@ -580,10 +606,13 @@
 
   function renderCatalog() {
     const racContainer = document.getElementById("raclettes-container");
-    RACLETTES.forEach(item => racContainer.appendChild(createFormulaBlock(item)));
+    RACLETTES.forEach(item => racContainer.appendChild(createFormulaBlock(item, "/ pers.", 2, 2)));
+
+    const platRacContainer = document.getElementById("plateaux-raclette-container");
+    PLATEAUX_RACLETTE.forEach(item => platRacContainer.appendChild(createFormulaBlock(item, "/ plateau (2 pers.)", 1, 1)));
 
     const fonContainer = document.getElementById("fondues-container");
-    FONDUES.forEach(item => fonContainer.appendChild(createFormulaBlock(item)));
+    FONDUES.forEach(item => fonContainer.appendChild(createFormulaBlock(item, "/ pers.", 2, 2)));
 
     const weightsContainer = document.getElementById("weights-container");
     const presets = [250, 500, 750, 1000];
@@ -667,13 +696,14 @@
     document.querySelectorAll(".formula-block").forEach(block => {
       const name = block.dataset.name;
       const unitPrice = parseFloat(block.dataset.price);
+      const minPers = parseInt(block.dataset.minPers, 10) || 1;
       const rows = block.querySelectorAll(".format-row");
       const formats = [];
       let itemTotal = 0;
 
       rows.forEach(row => {
         const q = Math.max(1, parseInt(row.querySelector(".fmt-qty").value, 10) || 1);
-        const p = Math.max(2, parseInt(row.querySelector(".fmt-pers").value, 10) || 2);
+        const p = Math.max(minPers, parseInt(row.querySelector(".fmt-pers").value, 10) || minPers);
         formats.push(`${q} × ${p} pers.`);
         itemTotal += q * p * unitPrice;
       });
@@ -739,7 +769,6 @@
     const totalFormatted = formatEuro(total);
 
     try {
-      // 1. Envoi vers Google Sheets
       const sheetPayload = {
         date: new Date().toLocaleString("fr-FR"),
         pseudo: pseudo,
@@ -755,13 +784,13 @@
         body: JSON.stringify(sheetPayload)
       });
 
-      // 2. Envoi notification e-mail via Web3Forms
       const emailPayload = {
         access_key: WEB3FORMS_KEY,
         subject: `Commande Caves de Gilly - ${pseudo} (${totalFormatted})`,
         from_name: "Formulaire Caves de Gilly",
         Pseudo: pseudo,
-        Commande: lines.join("\n"),
+        Commande: lines.join("
+"),
         Total: totalFormatted
       };
       if (remarques) {
